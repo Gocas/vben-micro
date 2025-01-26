@@ -37,8 +37,8 @@ interface HttpResponse<T = any> {
    * 0 表示成功 其他表示失败
    * 0 means success, others means fail
    */
-  code: number;
-  data: T;
+  status: number;
+  result: T;
   message: string;
 }
 

@@ -131,7 +131,7 @@ const { authPanelCenter, authPanelLeft, authPanelRight, isDark } =
   </div>
 </template>
 
-<style scoped>
+<style lang="less" scoped>
 .login-background {
   background: linear-gradient(
     154deg,

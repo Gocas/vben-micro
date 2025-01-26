@@ -1,6 +1,6 @@
 {
   "name": "@vben/playground",
-  "version": "5.4.7",
+  "version": "5.4.8",
   "homepage": "https://vben.pro",
   "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
   "repository": {
@@ -51,7 +51,11 @@
     "dayjs": "catalog:",
     "lodash-es": "catalog:",
     "pinia": "catalog:",
+    "sm-crypto": "catalog:",
     "vue": "catalog:",
     "vue-router": "catalog:"
+  },
+  "devDependencies": {
+    "@types/sm-crypto": "catalog:"
   }
 }

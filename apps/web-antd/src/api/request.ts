@@ -63,8 +63,9 @@ function createRequestClient(baseURL: string) {
     fulfilled: async (config) => {
       const accessStore = useAccessStore();
 
-      config.headers.Authorization = formatToken(accessStore.accessToken);
-      config.headers['Accept-Language'] = preferences.app.locale;
+      // config.headers.Authorization = formatToken(accessStore.accessToken);
+      config.headers['Access-Token'] = accessStore.accessToken;
+      // config.headers['Accept-Language'] = preferences.app.locale;
       return config;
     },
   });
@@ -74,11 +75,10 @@ function createRequestClient(baseURL: string) {
     fulfilled: (response) => {
       const { data: responseData, status } = response;
 
-      const { code, data } = responseData;
-      if (status >= 200 && status < 400 && code === 0) {
+      const { status: code, result: data } = responseData;
+      if (status >= 200 && status < 400 && code === 200) {
         return data;
       }
-
       throw Object.assign({}, response, { response });
     },
   });
