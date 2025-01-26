@@ -1,6 +1,6 @@
 {
   "name": "@vben/playground",
-  "version": "5.4.8",
+  "version": "5.5.3",
   "homepage": "https://vben.pro",
   "bugs": "https://github.com/vbenjs/vue-vben-admin/issues",
   "repository": {
@@ -31,7 +31,7 @@
   "dependencies": {
     "@micro-zoe/micro-app": "catalog:",
     "@tanstack/vue-query": "catalog:",
-    "@types/lodash-es": "catalog:",
+    "@vben-core/menu-ui": "workspace:*",
     "@vben/access": "workspace:*",
     "@vben/common-ui": "workspace:*",
     "@vben/constants": "workspace:*",
@@ -56,6 +56,7 @@
     "vue-router": "catalog:"
   },
   "devDependencies": {
+    "@types/lodash-es": "catalog:",
     "@types/sm-crypto": "catalog:"
   }
 }
