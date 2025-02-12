@@ -12,5 +12,21 @@
     "title": "概览",
     "analytics": "分析页",
     "workspace": "工作台"
+  },
+  "sys": {
+    "title": "系统管理",
+    "setting": "系统设置",
+    "user": "用户管理",
+    "role": "角色管理",
+    "menu": "菜单管理",
+    "dept": "部门管理",
+    "dict": "字典管理",
+    "config": "参数设置",
+    "notice": "通知公告",
+    "log": "操作日志",
+    "loginLog": "登录日志",
+    "online": "在线用户",
+    "druid": "数据监控",
+    "swagger": "接口文档"
   }
 }
