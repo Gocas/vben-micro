@@ -224,5 +224,17 @@
   "vue.server.hybridMode": true,
   "typescript.tsdk": "node_modules/typescript/lib",
   "oxc.enable": false,
-  "cSpell.words": ["vbencomponents", "Vcode"]
+  "cSpell.words": [
+    "archiver",
+    "axios",
+    "dotenv",
+    "isequal",
+    "jspm",
+    "napi",
+    "nolebase",
+    "rollup",
+    "vbencomponents",
+    "Vcode",
+    "vitest"
+  ]
 }

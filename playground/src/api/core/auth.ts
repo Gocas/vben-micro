@@ -36,6 +36,7 @@ export async function loginApi(data: AuthApi.LoginParams) {
   return requestClient.post<string>(
     `${PrefixEnum.GOD}/sys/login/userpass`,
     Object.assign(loginData, { password, username }),
+    { withCredentials: true },
   );
 }
 
@@ -43,16 +44,20 @@ export async function loginApi(data: AuthApi.LoginParams) {
  * 刷新accessToken
  */
 export async function refreshTokenApi() {
-  return baseRequestClient.post<AuthApi.RefreshTokenResult>('/auth/refresh', {
-    withCredentials: true,
-  });
+  return baseRequestClient.post<AuthApi.RefreshTokenResult>(
+    '/auth/refresh',
+    null,
+    {
+      withCredentials: true,
+    },
+  );
 }
 
 /**
  * 退出登录
  */
 export async function logoutApi() {
-  return baseRequestClient.post('/auth/logout', {
+  return baseRequestClient.post('/auth/logout', null, {
     withCredentials: true,
   });
 }
