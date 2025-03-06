@@ -233,6 +233,7 @@
     "napi",
     "nolebase",
     "rollup",
+    "sysoffice",
     "vbencomponents",
     "Vcode",
     "vitest"

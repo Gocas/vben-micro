@@ -61,7 +61,7 @@ export function useAntdDesignTokens() {
 
       const radius = Number.parseFloat(getCssVariableValue('--radius', false));
       // 1rem = 16px
-      tokens.borderRadius = radius * 16;
+      tokens.borderRadius = radius * 6;
 
       tokens.colorBgLayout = getCssVariableValue('--background-deep');
       tokens.colorBgMask = getCssVariableValue('--overlay');
