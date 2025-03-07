@@ -27,6 +27,28 @@ const sysRoutes: RouteRecordRaw[] = [
           title: $t('page.sys.setting'),
         },
       },
+      {
+        name: 'Organization',
+        path: '/organization',
+        // component: BasicLayout,
+        meta: {
+          icon: 'charm:organisation',
+          order: 9999,
+          title: $t('page.sys.organization'),
+        },
+        children: [
+          {
+            name: 'Dept',
+            path: '/organization/dept',
+            component: () => import('#/views/sys/dept/index.vue'),
+            meta: {
+              affixTab: true,
+              icon: 'lucide:settings-2',
+              title: $t('page.sys.dept'),
+            },
+          },
+        ],
+      },
     ],
   },
 ];

@@ -16,6 +16,7 @@
   "sys": {
     "title": "System",
     "setting": "Setting",
+    "organization": "Organization",
     "user": "User",
     "role": "Role",
     "menu": "Menu",

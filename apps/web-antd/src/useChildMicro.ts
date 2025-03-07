@@ -1,11 +1,11 @@
 // 子服务设置
 
-// useUserStore
-import { useAccessStore } from '@vben/stores';
+import type { EventCenterForMicroApp } from '@micro-zoe/micro-app';
+
 // preferences
 import { updatePreferences } from '@vben/preferences';
-
-import { type EventCenterForMicroApp } from '@micro-zoe/micro-app';
+// useUserStore
+import { useAccessStore } from '@vben/stores';
 
 import { router } from './router';
 
@@ -13,10 +13,10 @@ declare global {
   interface Window {
     // 关闭沙箱时,不存在window.eventCenterForAppNameVite对象
     // eventCenterForAppNameVite: any;
-    microApp: {
+    microApp: EventCenterForMicroApp & {
       dispatch(data: { AppName: string; data: unknown }): void;
       getData(): Record<string, unknown>;
-    } & EventCenterForMicroApp;
+    };
     __MICRO_APP_NAME__: string;
     __MICRO_APP_ENVIRONMENT__: string;
     __MICRO_APP_BASE_APPLICATION__: string;
@@ -51,9 +51,9 @@ function handleDataListener(data: IMicroAppData & Record<string, any>) {
       mainPreferences = undefined,
     } = data;
 
-    // Object.keys(data).forEach((key) => {
-    //   console.warn(`子应用获得基座数据 ${key}: `, data[key]);
-    // });
+    Object.keys(data).forEach((key) => {
+      console.warn(`子应用获得基座数据 ${key}:`, data[key]);
+    });
 
     const accessStore = useAccessStore();
     if (accessToken) accessStore.setAccessToken(accessToken);

@@ -82,10 +82,8 @@ const pageList: SettingData[] = [
         </div>
       </Flex>
     </template>
-    <Card
-      :title="pageList[active - 1]?.name"
-      :style="{ border: 'none', borderRadius: 0, height: '100%' }"
-    >
+    <Card :title="pageList[active - 1]?.name" class="set-card">
+      <template #title> </template>
       <SettingContent :setting-data="pageList[active - 1] as SettingData" />
     </Card>
   </ColPage>
@@ -105,5 +103,14 @@ const pageList: SettingData[] = [
   color: #0960bd;
   text-shadow: 0 0 0.25px currentcolor;
   border-right: 2px solid #0861bd;
+}
+::v-deep(.set-card) {
+  border: none;
+  border-radius: 0;
+  height: 100%;
+  .ant-card-head {
+    min-height: 38px;
+    line-height: initial;
+  }
 }
 </style>

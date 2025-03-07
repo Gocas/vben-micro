@@ -1,4 +1,4 @@
-import { type Router } from 'vue-router';
+import type { Router } from 'vue-router';
 
 import { preferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
@@ -48,6 +48,8 @@ export async function microAppInit(router: Router) {
         // 设置 layout 模式
         const mainPreferences = cloneDeep(preferences);
         mainPreferences.app.layout = 'full-content';
+        mainPreferences.app.preferencesButtonPosition = 'header';
+
         console.warn(`子应用${appName}被创建`);
         microApp.setData(appName, {
           accessToken: accessStore.accessToken,

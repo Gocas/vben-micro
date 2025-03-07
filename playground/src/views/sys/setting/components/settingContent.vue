@@ -5,12 +5,16 @@ import { reactive, ref, watch } from 'vue';
 
 import {
   Button,
-  Checkbox,
+  CheckboxGroup,
   Input,
   InputNumber,
+  InputPassword,
   List,
+  ListItem,
+  ListItemMeta,
   notification,
-  Radio,
+  RadioButton,
+  RadioGroup,
 } from 'ant-design-vue';
 
 import { getConfig, updateConfig } from '../api/index';
@@ -18,12 +22,6 @@ import { getConfig, updateConfig } from '../api/index';
 const props = withDefaults(defineProps<PropsType>(), {
   settingData: () => ({ data: [], key: -1, name: '设置' }),
 });
-const ListItem = List.Item;
-const ListItemMeta = List.Item.Meta;
-const RadioGroup = Radio.Group;
-const RadioButton = Radio.Button;
-const CheckboxGroup = Checkbox.Group;
-const InputPassword = Input.Password;
 
 // 提示信息
 // const { createMessage, notification } = useMessage();

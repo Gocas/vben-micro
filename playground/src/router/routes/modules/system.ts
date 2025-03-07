@@ -9,12 +9,12 @@ const routes: RouteRecordRaw[] = [
       order: 9997,
       title: $t('system.title'),
     },
-    name: 'System',
-    path: '/system',
+    name: 'System1',
+    path: '/system1',
     children: [
       {
-        path: '/system/menu',
-        name: 'SystemMenu',
+        path: '/system1/menu',
+        name: 'System1Menu',
         meta: {
           icon: 'mdi:menu',
           title: $t('system.menu.title'),
@@ -22,8 +22,8 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/system/menu/list.vue'),
       },
       {
-        path: '/system/dept',
-        name: 'SystemDept',
+        path: '/system1/dept',
+        name: 'System1Dept',
         meta: {
           icon: 'charm:organisation',
           title: $t('system.dept.title'),
