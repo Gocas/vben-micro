@@ -13,8 +13,17 @@ const routes: RouteRecordRaw[] = [
     path: '/system1',
     children: [
       {
-        path: '/system1/menu',
-        name: 'System1Menu',
+        path: '/system1/role',
+        name: 'System1Role',
+        meta: {
+          icon: 'mdi:account-group',
+          title: $t('system.role.title'),
+        },
+        component: () => import('#/views/system/role/list.vue'),
+      },
+      {
+        path: '/system/menu',
+        name: 'SystemMenu',
         meta: {
           icon: 'mdi:menu',
           title: $t('system.menu.title'),
