@@ -22,7 +22,7 @@ const sysRoutes: RouteRecordRaw[] = [
         path: '/setting',
         component: () => import('#/views/sys/setting/index.vue'),
         meta: {
-          affixTab: true,
+          // affixTab: true,
           icon: 'lucide:settings-2',
           title: $t('page.sys.setting'),
         },
@@ -42,9 +42,19 @@ const sysRoutes: RouteRecordRaw[] = [
             path: '/organization/dept',
             component: () => import('#/views/sys/dept/index.vue'),
             meta: {
-              affixTab: true,
+              // affixTab: true,
               icon: 'lucide:settings-2',
               title: $t('page.sys.dept'),
+            },
+          },
+          {
+            name: 'Duty',
+            path: '/organization/duty',
+            component: () => import('#/views/sys/duty/index.vue'),
+            meta: {
+              // affixTab: true,
+              icon: 'lucide:settings-2',
+              title: $t('page.sys.duty'),
             },
           },
         ],
