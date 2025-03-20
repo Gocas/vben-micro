@@ -76,18 +76,20 @@ setupVbenVxeTable({
 
     // 单元格渲染： Tag
     vxeUI.renderer.add('CellTag', {
-      renderTableDefault({ options, props }, { column, row }) {
-        const value = get(row, column.field);
+      renderTableDefault({ attrs, options, props }, { column, row }) {
+        let value = get(row, column.field);
         const tagOptions = options ?? [
           { color: 'success', label: $t('common.enabled'), value: 1 },
           { color: 'error', label: $t('common.disabled'), value: 0 },
         ];
+        value = Number.isFinite(tagOptions[0].value) ? Number(value) : value;
         const tagItem = tagOptions.find((item) => item.value === value);
         return h(
           Tag,
           {
             ...props,
             ...objectOmit(tagItem ?? {}, ['label']),
+            onClick: () => attrs?.onClick?.({ row, value }),
           },
           { default: () => tagItem?.label ?? value },
         );
@@ -95,15 +97,21 @@ setupVbenVxeTable({
     });
 
     vxeUI.renderer.add('CellSwitch', {
-      renderTableDefault({ attrs, props }, { column, row }) {
+      renderTableDefault({ attrs, options, props }, { column, row }) {
         const loadingKey = `__loading_${column.field}`;
+        const [checked, unChecked] = options ?? [
+          { label: $t('common.enabled'), value: 1 },
+          { label: $t('common.disabled'), value: 0 },
+        ];
         const finallyProps = {
-          checkedChildren: $t('common.enabled'),
-          checkedValue: 1,
-          unCheckedChildren: $t('common.disabled'),
-          unCheckedValue: 0,
+          checkedChildren: checked.label,
+          checkedValue: checked.value,
+          unCheckedChildren: unChecked.label,
+          unCheckedValue: unChecked.value,
           ...props,
-          checked: row[column.field],
+          checked: Number.isFinite(checked.value)
+            ? Number(row[column.field])
+            : row[column.field],
           loading: row[loadingKey] ?? false,
           'onUpdate:checked': onChange,
         };
@@ -211,6 +219,7 @@ setupVbenVxeTable({
           return h(
             Popconfirm,
             {
+              autoAdjustOverflow: true,
               getPopupContainer(el) {
                 return el.closest('tbody') || document.body;
               },
@@ -240,9 +249,10 @@ setupVbenVxeTable({
           );
         }
 
-        const btns = operations.map((opt) =>
-          opt.code === 'delete' ? renderConfirm(opt) : renderBtn(opt),
-        );
+        const btns = operations.map((opt) => {
+          if ('show' in opt && !opt.show) return null;
+          return opt.code === 'delete' ? renderConfirm(opt) : renderBtn(opt);
+        });
         return h(
           'div',
           {

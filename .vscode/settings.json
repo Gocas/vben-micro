@@ -211,6 +211,7 @@
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.expand": false,
   "explorer.fileNesting.patterns": {
+    "*.vue": "$(capture).data.ts, $(capture).data.tsx, $(capture).d.ts",
     "*.ts": "$(capture).test.ts, $(capture).test.tsx, $(capture).spec.ts, $(capture).spec.tsx, $(capture).d.ts",
     "*.tsx": "$(capture).test.ts, $(capture).test.tsx, $(capture).spec.ts, $(capture).spec.tsx,$(capture).d.ts",
     "*.env": "$(capture).env.*",
@@ -228,14 +229,21 @@
     "archiver",
     "axios",
     "dotenv",
+    "ifuse",
     "isequal",
     "jspm",
     "napi",
     "nolebase",
+    "officeid",
     "rollup",
+    "sysduty",
     "sysoffice",
+    "sysrole",
     "vbencomponents",
     "Vcode",
     "vitest"
-  ]
+  ],
+  "[snippets]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  }
 }
