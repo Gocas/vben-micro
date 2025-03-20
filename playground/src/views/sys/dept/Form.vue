@@ -1,14 +1,14 @@
-<script lang="ts" name="DeptModal" setup>
-import type { DeptItemInfo } from '../api';
+<script lang="ts" name="" setup>
+import type { DeptItemInfo } from '#sys/_api';
 
-import { useVbenModal } from '@vben/common-ui';
+import { useVbenDrawer } from '@vben/common-ui';
 
+import { addDept, editDept, getDeptInfo } from '#sys/_api';
 import { notification } from 'ant-design-vue';
 
 import { useVbenForm } from '#/adapter/form';
 
-import { addDept, editDept, getDeptInfo } from '../api';
-import { formSchema } from './dept.form';
+import { formSchema } from './form.data';
 
 const emits = defineEmits(['success']);
 const [Form, formApi] = useVbenForm({
@@ -18,7 +18,7 @@ const [Form, formApi] = useVbenForm({
     componentProps: {
       class: 'w-full ',
     },
-    // 所有表单项
+    // 所有表单项共用，可单独在表单内覆盖
     labelWidth: 80,
   },
   handleSubmit: onSubmit,
@@ -26,21 +26,18 @@ const [Form, formApi] = useVbenForm({
   showDefaultActions: false,
   wrapperClass: 'grid-cols-1 md:grid-cols-2',
 });
-const [Modal, modalApi] = useVbenModal({
-  class: 'w-3/5',
-  closeOnClickModal: false,
-  fullscreenButton: true,
+const [Drawer, drawerApi] = useVbenDrawer({
   onCancel() {
-    modalApi.close();
+    drawerApi.close();
   },
   // 提交表单
   onConfirm: async () => {
     await formApi.validateAndSubmitForm();
-    // modalApi.close();
+    // drawerApi.close();
   },
   async onOpenChange(isOpen: boolean) {
     if (isOpen) {
-      const { values } = modalApi.getData<Record<string, any>>();
+      const { values } = drawerApi.getData<Record<string, any>>();
       if (values.id) {
         // 编辑
         const data = await getDeptInfo(values.id);
@@ -62,7 +59,7 @@ function onSubmit(values: Record<string, any>) {
     const { id, oName, oTypeName } = values;
     // 编辑 ? 新增
     const addOrEdit = id ? editDept : addDept;
-    modalApi.lock();
+    drawerApi.lock();
     addOrEdit(values as DeptItemInfo)
       .then((res) => {
         notification.success({
@@ -71,7 +68,7 @@ function onSubmit(values: Record<string, any>) {
           message: `${id ? '编辑成功' : '新增成功'}`,
         });
         emits('success', { id: id ?? res.id });
-        modalApi.close();
+        drawerApi.close();
       })
       .catch((error) => {
         notification.error({
@@ -83,12 +80,13 @@ function onSubmit(values: Record<string, any>) {
   } catch (error) {
     console.error('error:::', error);
   } finally {
-    modalApi.lock(false);
+    drawerApi.lock(false);
   }
 }
 </script>
+
 <template>
-  <Modal>
+  <Drawer>
     <Form />
-  </Modal>
+  </Drawer>
 </template>

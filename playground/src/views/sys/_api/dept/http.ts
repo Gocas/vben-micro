@@ -1,16 +1,9 @@
-import type { DeptItemInfo, DeptPageArg, TreeNode } from './deptModel';
+import type { DeptItemInfo, DeptPageArg, TreeNode } from './model';
 
-// import {
-//   DeptListItem,
-//   DeptPageArg,
-//   DeptItemInfo,
-//   DeptPageResultModel,
-//   DeptListGetResultModel,
-// } from './deptModel';
 import { PrefixEnum } from '#/api/prefixEnum';
 import { requestClient } from '#/api/request';
 
-import { addAncestors } from './deptModel';
+import { addAncestors } from './model';
 
 enum Api {
   // 删除部门
@@ -31,8 +24,7 @@ enum Api {
 }
 /**
  *  获取部门树
- * @param params
- * @returns
+ * @returns {Promise<TreeNode | TreeNode[]>} 返回一个 Promise 解析为角色信息。
  */
 export const getDeptList = async (): Promise<TreeNode | TreeNode[]> =>
   await requestClient
@@ -80,9 +72,3 @@ export const getUserList = (params?: {
     `${PrefixEnum.GOD}${Api.UserList}`,
     params,
   );
-
-// export const getUserList = (params?: { officeId?: string }) =>
-//   defHttp.post<{ k: string; v: string }[]>({
-//     url: `${PrefixEnum.GOD}${Api.UserList}`,
-//     params,
-//   });

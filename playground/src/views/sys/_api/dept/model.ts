@@ -21,13 +21,13 @@ export const addAncestors = (
       item.ancestors = ancestors;
       item.key = item.id;
       if (item.children) addAncestors(item.children, [...ancestors, item.id]);
-      // else item.disabled = true;
+      else item.disabled = true;
     });
   } else {
     node.ancestors = ancestors;
     node.key = node.id;
     if (node.children) addAncestors(node.children, [...ancestors, node.id]);
-    // else node.disabled = true;
+    else node.disabled = true;
   }
 };
 
@@ -54,8 +54,3 @@ export interface DeptItemInfo {
   oTypeName: string; // 类型名称
   pId: string; // 父id
 }
-// { title: '部门名称', field: 'oname', minWidth: 120 },
-// { title: '类型', field: 'otypeName', minWidth: 80 },
-// { title: '负责人', field: 'omasterName', minWidth: 120 },
-// { title: '电话', field: 'ophone', minWidth: 120 },
-// { title: '位置', field: 'oaddress', minWidth: 200 },

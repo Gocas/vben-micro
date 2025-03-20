@@ -3,8 +3,8 @@ import { nextTick, reactive, ref } from 'vue';
 
 import { ColPage } from '@vben/common-ui';
 
-import DeptTable from './components/DeptTable.vue';
-import DeptTree from './components/DeptTree.vue';
+import DeptTable from './Table.vue';
+import DeptTree from './Tree.vue';
 
 const props = reactive({
   leftCollapsedWidth: 5,
@@ -30,12 +30,11 @@ async function tableCallBack() {
   });
 }
 </script>
-
 <template>
   <ColPage auto-content-height description="" v-bind="props">
     <template #left>
       <DeptTree
-        class="dept-tree bg-card mr-2 p-2"
+        class="mr-2 p-2"
         @select="handleSelect"
         ref="deptTreeModalRef"
       />
@@ -44,8 +43,4 @@ async function tableCallBack() {
   </ColPage>
 </template>
 
-<style lang="less" scoped>
-.dept-tree {
-  height: 100%;
-}
-</style>
+<style lang="less" scoped></style>

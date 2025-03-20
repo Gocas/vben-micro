@@ -1,12 +1,11 @@
 <script lang="ts" name="DeptTree" setup>
-import type { TreeNode } from '../api/index';
+import type { TreeNode } from '#sys/_api';
 
 import { nextTick, onMounted, reactive, ref, unref, watch } from 'vue';
 
+import { getDeptList } from '#sys/_api';
 import { InputSearch, Tree } from 'ant-design-vue';
 import { cloneDeep, isEqual, unionWith, uniq } from 'lodash-es';
-
-import { getDeptList } from '../api/index';
 
 const emits = defineEmits(['select']);
 // 数据
@@ -120,9 +119,8 @@ onMounted(() => {
 });
 defineExpose({ fetch });
 </script>
-
 <template>
-  <div class="h-1/1">
+  <div class="h-1/1 bg-card dept-tree">
     <InputSearch
       v-model:value="searchValue"
       style="margin-bottom: 8px"
@@ -147,11 +145,7 @@ defineExpose({ fetch });
           <span class="w-1/1" style="color: #f50">{{ searchValue }}</span>
           {{ label.substring(label.indexOf(searchValue) + searchValue.length) }}
         </span>
-        <span
-          v-else
-          class="w-1/1"
-          :style="{ color: `${disabled ? '#61615A' : '#000'}` }"
-        >
+        <span v-else class="w-1/1" :class="[disabled ? 'leaf' : '']">
           {{ label }}
         </span>
       </template>
@@ -159,4 +153,17 @@ defineExpose({ fetch });
   </div>
 </template>
 
-<style lang="less" scoped></style>
+<style lang="less" scoped>
+.dept-tree {
+  height: 100%;
+}
+// 叶子节点样式
+.leaf {
+  color: rgb(47, 46, 46);
+}
+.leaf,
+.leaf[data-theme='custom'],
+.leaf[data-theme='default'] {
+  color: rgb(186, 180, 180);
+}
+</style>

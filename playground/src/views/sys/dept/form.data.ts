@@ -2,9 +2,9 @@ import type { VbenFormSchema } from '#/adapter/form';
 
 import { h } from 'vue';
 
-import { z } from '#/adapter/form';
+import { getDeptList, getUserList } from '#sys/_api';
 
-import { getDeptList, getUserList } from '../api/index';
+import { z } from '#/adapter/form';
 
 const oTypeOptions = [
   { label: '集团', value: 1 },

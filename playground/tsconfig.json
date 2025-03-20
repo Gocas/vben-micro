@@ -4,7 +4,8 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "#/*": ["./src/*"]
+      "#/*": ["./src/*"],
+      "#sys/*": ["./src/views/sys/*"]
     }
   },
   "references": [{ "path": "./tsconfig.node.json" }],

@@ -1,26 +1,21 @@
 <script lang="ts" setup>
-import type { DeptItemInfo } from '../api';
+import type { DeptItemInfo } from '#sys/_api';
 
 import { h, watch } from 'vue';
 
-import { useVbenModal } from '@vben/common-ui';
+import { useVbenDrawer } from '@vben/common-ui';
 import { DeleteOutlined, FormOutlined } from '@vben/icons';
 
+import { deleteDept, deptPage } from '#sys/_api';
 import { Button, Flex, message, Popconfirm } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 
-import { deleteDept, deptPage } from '../api';
-import { gridOptions } from './dept.data';
-import DeptInfoForm from './DeptModal.vue';
+import Form from './Form.vue';
+import { columns, gridOptions } from './table.data';
 
 // 参数
-type PropsType = {
-  selectedTree: {
-    name?: string;
-    pid?: number | string;
-  };
-};
+type PropsType = { selectedTree: { name?: string; pid?: number | string } };
 // 分页表格参数 右侧树选中数据
 const props = withDefaults(defineProps<PropsType>(), {
   selectedTree: () => ({ name: '', pid: '' }),
@@ -32,8 +27,10 @@ watch(
   { deep: true },
 );
 
+// 表格配置
+gridOptions.columns = columns;
 // 表格接口参数配置
-const proxyConfig = {
+(gridOptions.proxyConfig as any).ajax = {
   query: async ({ page }: any) => {
     const { currentPage: currPage, pageSize } = page;
     const { pid } = props.selectedTree;
@@ -43,17 +40,21 @@ const proxyConfig = {
   //   // openFormModal(response.list[4] as DeptItemInfo);
   // },
 };
-// 表格配置
-if (gridOptions.proxyConfig) gridOptions.proxyConfig.ajax = proxyConfig;
 const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
 // 表单弹窗
-const [DeptModal, formModalApi] = useVbenModal({
-  connectedComponent: DeptInfoForm,
+const [InfoDrawer, formDrawerApi] = useVbenDrawer({
+  class: '',
+  connectedComponent: Form,
+  destroyOnClose: true,
+  placement: 'right',
+  zIndex: 199,
 });
 // 打开表单弹窗
 function openFormModal(values: DeptItemInfo | null = null) {
-  formModalApi
-    .setState({ title: `${values?.oname || ''} 详情` })
+  formDrawerApi
+    .setState({
+      title: `${values?.id ? '编辑部门：' : '新增部门'}${values?.oname || ''}`,
+    })
     .setData({ values: values || { pId: props.selectedTree.pid } })
     .open();
 }
@@ -103,5 +104,5 @@ async function del(row: DeptItemInfo) {
       </Flex>
     </template>
   </Grid>
-  <DeptModal @success="modalCallBack()" />
+  <InfoDrawer append-to-main class="!w-3/5" @success="modalCallBack()" />
 </template>

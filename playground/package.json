@@ -26,7 +26,8 @@
     "test:e2e-codegen": "playwright codegen"
   },
   "imports": {
-    "#/*": "./src/*"
+    "#/*": "./src/*",
+    "#sys/*": "./src/views/sys/*"
   },
   "dependencies": {
     "@micro-zoe/micro-app": "catalog:",
