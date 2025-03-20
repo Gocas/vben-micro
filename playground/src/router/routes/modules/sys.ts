@@ -59,6 +59,38 @@ const sysRoutes: RouteRecordRaw[] = [
           },
         ],
       },
+      {
+        name: 'Account',
+        path: '/account',
+        meta: {
+          icon: 'clarity:users-solid',
+          order: 9999,
+          title: $t('page.sys.account'),
+        },
+        children: [
+          {
+            name: 'AccountList',
+            path: '/account/list',
+            component: () => import('#/views/sys/account/list/index.vue'),
+            meta: {
+              // affixTab: true,
+              icon: 'clarity:license-outline-badged',
+              title: $t('page.sys.account'),
+            },
+          },
+          {
+            name: 'OnlineAccountList',
+            path: '/account/online',
+            component: () => import('#/views/sys/account/online/index.vue'),
+            meta: {
+              // affixTab: true,
+              icon: 'clarity:assign-user-solid',
+              title: '在线用户',
+            },
+          },
+          //
+        ],
+      },
     ],
   },
 ];
