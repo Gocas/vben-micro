@@ -91,6 +91,36 @@ const sysRoutes: RouteRecordRaw[] = [
           //
         ],
       },
+      {
+        name: 'Permissions',
+        path: '/permissions',
+        meta: {
+          // affixTab: true,
+          // icon: 'eos-icons:role-binding',
+          icon: 'icon-park-twotone:permissions',
+          title: $t('page.sys.permissions'),
+        },
+        children: [
+          {
+            path: '/system/role',
+            name: 'SystemRole',
+            meta: {
+              icon: 'mdi:account-group',
+              title: $t('system.role.title'),
+            },
+            component: () => import('#/views/sys/role/index.vue'),
+          },
+          // {
+          //   path: '/system/menu',
+          //   name: 'SystemMenu',
+          //   meta: {
+          //     icon:'mdi:menu',
+          //     title: $t('system.menu.title'),
+          //   },
+          //   component: () => import('#/views/sys/menu/index.vue'),
+          // },
+        ],
+      },
     ],
   },
 ];
