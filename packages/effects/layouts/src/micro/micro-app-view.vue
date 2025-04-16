@@ -4,12 +4,12 @@ import { useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
 
-import microApp from '@micro-zoe/micro-app';
+// import MicroApp from '@micro-zoe/micro-app';
 // import { EventCenterForMicroApp } from '@micro-zoe/micro-app';
 
 const router = useRouter();
 interface IMicro {
-  name: string;
+  microName: string;
   hash: string;
   host: string;
   baseroute: string;
@@ -19,12 +19,17 @@ interface IMicro {
 const microData = computed<IMicro | null>(() => {
   const { meta } = router.currentRoute.value;
   if (meta && meta.micro) {
-    const { name, hash, host, baseroute } = meta.micro;
-    if (!name || !hash || !host || !baseroute) {
-      console.error('检查 meta.micro 参数:', meta.micro);
-      return null;
+    const { microName, hashPath, host, baseRoute } = meta.micro;
+    if (!microName || !hashPath || !host || !baseRoute) {
+      throw new Error(`检查 meta.micro 参数:${JSON.stringify(meta.micro)}`);
     }
-    return { name, AppName: name, hash, host, baseroute };
+    return {
+      microName,
+      AppName: microName,
+      hash: hashPath,
+      host: `http://${host}`,
+      baseroute: baseRoute,
+    };
   }
   return null;
 });
@@ -36,7 +41,7 @@ const microData = computed<IMicro | null>(() => {
       :baseroute="microData.baseroute"
       :data="microData"
       :level="2"
-      :name="microData.name"
+      :name="microData.microName"
       :url="microData.host"
     />
     <div v-else class="flex h-full flex-col justify-center">

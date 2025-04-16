@@ -47,7 +47,7 @@ function useContentSpinner() {
       to.meta.loaded ||
       !enableLoading.value ||
       to.meta.iframeSrc ||
-      to.meta.micro
+      (to.meta.micro && to.meta.micro.hashPath)
     ) {
       return true;
     }

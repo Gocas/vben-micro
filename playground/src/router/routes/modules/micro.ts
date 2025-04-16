@@ -20,10 +20,10 @@ const routes: RouteRecordRaw[] = [
           icon: 'ic:baseline-view-in-ar',
           keepAlive: true,
           micro: {
-            baseroute: '/vben-antd',
-            hash: '/analytics',
+            baseRoute: '/vben-antd',
+            hashPath: '/analytics',
             host: 'http://localhost:5666',
-            name: 'antd',
+            microName: 'antd',
           },
           title: 'AntD-analytics',
         },
@@ -36,10 +36,10 @@ const routes: RouteRecordRaw[] = [
           icon: 'ic:baseline-view-in-ar',
           keepAlive: true,
           micro: {
-            baseroute: '/vben-antd',
-            hash: '/workspace',
+            baseRoute: '/vben-antd',
+            hashPath: '/workspace',
             host: 'http://localhost:5666',
-            name: 'antd',
+            microName: 'antd',
           },
           title: 'AntD-workspace',
         },
@@ -50,5 +50,4 @@ const routes: RouteRecordRaw[] = [
     ],
   },
 ];
-
 export default routes;

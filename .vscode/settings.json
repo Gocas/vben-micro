@@ -220,8 +220,8 @@
     "eslint.config.mjs": ".eslintignore,.prettierignore,.stylelintignore,.commitlintrc.*,.prettierrc.*,stylelint.config.*,.lintstagedrc.mjs,cspell.json",
     "tailwind.config.mjs": "postcss.*"
   },
-  "commentTranslate.hover.enabled": false,
-  "commentTranslate.multiLineMerge": true,
+  "commentTranslate.hover.enabled": true,
+  "commentTranslate.multiLineMerge": false,
   "vue.server.hybridMode": true,
   "typescript.tsdk": "node_modules/typescript/lib",
   "oxc.enable": false,
@@ -245,5 +245,7 @@
   ],
   "[snippets]": {
     "editor.defaultFormatter": "vscode.json-language-features"
-  }
+  },
+  "commentTranslate.source": "Google",
+  "commentTranslate.targetLanguage": "zh-CN"
 }

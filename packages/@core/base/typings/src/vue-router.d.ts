@@ -101,10 +101,10 @@ interface RouteMeta {
    * 微服务配置
    */
   micro?: {
-    baseroute: string; // 微服务基础路由
-    hash: string; // 微服务 hash
+    baseRoute: string; // 微服务基础路由
+    hashPath: string; // 微服务 hash
     host: string; // 微服务地址
-    name: string; // 微服务名称
+    microName: string; // 微服务名称
   };
   /**
    * 不使用基础布局（仅在顶级生效）

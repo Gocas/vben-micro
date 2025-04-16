@@ -49,7 +49,8 @@ export async function microAppInit(router: Router) {
         const mainPreferences = cloneDeep(preferences);
         mainPreferences.app.layout = 'full-content';
         mainPreferences.app.preferencesButtonPosition = 'header';
-
+        // TODO: 这里需要根据实际情况设置路由模式 frontend 前端路由 backend 后端路由
+        mainPreferences.app.accessMode = 'frontend';
         console.warn(`子应用${appName}被创建`);
         microApp.setData(appName, {
           accessToken: accessStore.accessToken,

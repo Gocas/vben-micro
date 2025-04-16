@@ -8,7 +8,9 @@ import { defineOverridesPreferences } from '@vben/preferences';
 export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
-    layout: 'mixed-nav',
+    // 设置后端路由模式
+    accessMode: 'backend',
+    layout: 'sidebar-mixed-nav',
     name: import.meta.env.VITE_APP_TITLE,
   },
   theme: {

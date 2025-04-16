@@ -21,6 +21,7 @@
     "typeMenu": "Menu",
     "typeButton": "Button",
     "typeLink": "Link",
+    "typeMicro": "Micro",
     "typeEmbedded": "Embedded",
     "icon": "Icon",
     "activeIcon": "Active Icon",

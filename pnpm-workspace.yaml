@@ -30,7 +30,7 @@ catalog:
   '@intlify/unplugin-vue-i18n': ^6.0.3
   '@jspm/generator': ^2.5.1
   '@manypkg/get-packages': ^2.2.2
-  '@micro-zoe/micro-app': ^1.0.0-rc.13
+  '@micro-zoe/micro-app': ^1.0.0-rc.24
   '@nolebase/vitepress-plugin-git-changelog': ^2.15.0
   '@playwright/test': ^1.51.0
   '@pnpm/workspace.read-manifest': ^1000.1.1

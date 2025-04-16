@@ -42,11 +42,9 @@ export const useAuthStore = defineStore('auth', () => {
         // TODO: 为什么要获取 accessCodes
         const [fetchUserInfoResult, accessCodes] = await Promise.all([
           fetchUserInfo(),
-          getAccessCodesApi(),
+          getAccessCodes(),
         ]);
-
         userInfo = fetchUserInfoResult;
-
         userStore.setUserInfo(userInfo);
         accessStore.setAccessCodes(accessCodes);
 
@@ -100,9 +98,15 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     userInfo = await getUserInfoApi();
     userStore.setUserInfo(userInfo);
+    getAccessCodes();
     return userInfo;
   }
 
+  async function getAccessCodes() {
+    const accessCodes = await getAccessCodesApi();
+    accessStore.setAccessCodes(accessCodes);
+    return accessCodes;
+  }
   function $reset() {
     loginLoading.value = false;
   }

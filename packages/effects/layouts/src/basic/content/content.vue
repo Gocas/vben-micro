@@ -63,7 +63,7 @@ function transformComponent(
     return component;
   }
 
-  const componentName = (component.type as any).name;
+  const componentName = component ? (component.type as any).name : {};
 
   // 已经设置过 name，则直接返回
   if (componentName) {

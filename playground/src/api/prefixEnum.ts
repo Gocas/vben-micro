@@ -6,6 +6,6 @@
 
 enum PrefixEnum {
   GOD = '/god', // /god,
-  MOCK = '',
+  MOCK = '/mock/god',
 }
 export { PrefixEnum };

@@ -20,5 +20,4 @@ export const columns: VxeGridProps['columns'] = [
   },
 ];
 // 分页表格配置
-// 分页表格配置
 export const gridOptions = cloneDeep(grid);

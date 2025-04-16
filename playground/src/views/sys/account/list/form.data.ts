@@ -187,6 +187,7 @@ export function useFormSchema(): VbenFormSchema[] {
         .min(9999, { message: 'QQ位数应大于5位' })
         .max(10_000_000_000, { message: 'QQ位数应小于10位' })
         .or(z.literal(null))
+        .or(z.literal(''))
         .optional(),
     },
     {

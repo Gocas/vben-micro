@@ -110,15 +110,15 @@ const sysRoutes: RouteRecordRaw[] = [
             },
             component: () => import('#/views/sys/role/index.vue'),
           },
-          // {
-          //   path: '/system/menu',
-          //   name: 'SystemMenu',
-          //   meta: {
-          //     icon:'mdi:menu',
-          //     title: $t('system.menu.title'),
-          //   },
-          //   component: () => import('#/views/sys/menu/index.vue'),
-          // },
+          {
+            path: '/system/menu',
+            name: 'SystemMenu',
+            meta: {
+              icon: 'mdi:menu',
+              title: $t('system.menu.title'),
+            },
+            component: () => import('#/views/sys/menu/index.vue'),
+          },
         ],
       },
     ],

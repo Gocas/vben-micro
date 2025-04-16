@@ -22,8 +22,8 @@ const routes: RouteRecordRaw[] = [
         component: () => import('#/views/system/role/list.vue'),
       },
       {
-        path: '/system/menu',
-        name: 'SystemMenu',
+        path: '/system1/menu',
+        name: 'System1Menu',
         meta: {
           icon: 'mdi:menu',
           title: $t('system.menu.title'),

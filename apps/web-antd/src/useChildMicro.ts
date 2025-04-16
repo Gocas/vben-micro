@@ -67,6 +67,7 @@ function handleDataListener(data: IMicroAppData & Record<string, any>) {
       console.warn('router.currentRoute:::', router.currentRoute);
       // history.replaceState(history.state, '', hash);
     }
+    router.push('/');
     // // 向基座发送数据
     // setTimeout(() => {
     //   // MAIN_ROUTER.push('/');

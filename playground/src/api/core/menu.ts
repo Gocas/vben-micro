@@ -1,10 +1,9 @@
-import type { RouteRecordStringComponent } from '@vben/types';
-
+import { PrefixEnum } from '#/api/prefixEnum';
 import { requestClient } from '#/api/request';
 
 /**
- * 获取用户所有菜单
+ * 获取路由表
  */
-export async function getAllMenusApi() {
-  return requestClient.get<RouteRecordStringComponent[]>('/menu/all');
+export async function getMenuListApi() {
+  return requestClient.get(`${PrefixEnum.GOD}/sys/sysmenu/menuRoute`);
 }

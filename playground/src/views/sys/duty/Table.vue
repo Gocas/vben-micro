@@ -12,17 +12,17 @@ import { Button, Flex, message, Popconfirm } from 'ant-design-vue';
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 
 import Form from './Form.vue';
-import { gridOptions } from './table.data';
-
+import { columns, gridOptions } from './table.data';
+// 表格配置
+gridOptions.columns = columns;
 // 表格接口参数配置
-const proxyConfig = {
+(gridOptions.proxyConfig as any).ajax = {
   query: async ({ page }: any) => {
     const { currentPage: currPage, pageSize } = page;
     return await dutyPage({ currPage, pageSize });
   },
 };
-// 表格配置
-if (gridOptions.proxyConfig) gridOptions.proxyConfig.ajax = proxyConfig;
+
 const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
 // 表单弹窗
 
@@ -88,4 +88,3 @@ async function del(row: DutyItem) {
   </Grid>
   <InfoDrawer append-to-main class="!w-3/5" @success="modalCallBack()" />
 </template>
-./components/Form.vue

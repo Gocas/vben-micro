@@ -8,8 +8,8 @@ import { preferences } from '@vben/preferences';
 
 import { message } from 'ant-design-vue';
 
-import { getAllMenusApi } from '#/api';
-import { BasicLayout, IFrameView } from '#/layouts';
+import { getMenuListApi } from '#/api';
+import { BasicLayout, IFrameView, MicroAppView } from '#/layouts';
 import { $t } from '#/locales';
 
 const forbiddenComponent = () => import('#/views/_core/fallback/forbidden.vue');
@@ -20,6 +20,7 @@ async function generateAccess(options: GenerateMenuAndRoutesOptions) {
   const layoutMap: ComponentRecordType = {
     BasicLayout,
     IFrameView,
+    MicroAppView,
   };
 
   return await generateAccessible(preferences.app.accessMode, {
@@ -29,7 +30,8 @@ async function generateAccess(options: GenerateMenuAndRoutesOptions) {
         content: `${$t('common.loadingMenu')}...`,
         duration: 1.5,
       });
-      return await getAllMenusApi();
+      const res = await getMenuListApi();
+      return res;
     },
     // 可以指定没有权限跳转403页面
     forbiddenComponent,

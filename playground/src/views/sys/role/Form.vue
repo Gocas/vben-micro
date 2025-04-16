@@ -59,6 +59,7 @@ const [Drawer, drawerApi] = useVbenDrawer({
       drawerApi.unlock();
     }
   },
+  // 打开
   async onOpenChange(isOpen) {
     if (isOpen) {
       const { id } = drawerApi.getData<RolePageModel>();
@@ -81,7 +82,7 @@ async function loadPermissions() {
   loadingPermissions.value = true;
   try {
     const res = await menuTree();
-    permissions.value = res?.children as unknown as DataNode[];
+    permissions.value = res[0]?.children as unknown as DataNode[];
   } finally {
     loadingPermissions.value = false;
   }
