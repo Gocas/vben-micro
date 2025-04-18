@@ -1,7 +1,5 @@
 import { roleSelectList } from '#sys/_api';
 
-const list = await roleSelectList();
-
 export const columns = [
   {
     fieldName: 'username',
@@ -22,9 +20,10 @@ export const columns = [
   {
     fieldName: 'roleIds',
     label: '角色',
-    render: (curVal: string) => {
+    render: async (curVal: string) => {
       if (!curVal) return '';
       const keys = curVal.split(',').map(Number);
+      const list = await roleSelectList();
       if (keys && list) {
         return list
           .filter((item: any) => keys.includes(item.id))

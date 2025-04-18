@@ -7,3 +7,5 @@ import { requestClient } from '#/api/request';
 export async function getMenuListApi() {
   return requestClient.get(`${PrefixEnum.GOD}/sys/sysmenu/menuRoute`);
 }
+
+export const getAllMenusApi = getMenuListApi;
