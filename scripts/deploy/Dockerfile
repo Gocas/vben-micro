@@ -21,8 +21,8 @@ WORKDIR /app
 COPY . /app
 
 # 使用缓存安装依赖，提高构建速度
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
-# RUN pnpm install
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile 
+# RUN pnpm install --registry=https://registry.npmmirror.com
 # 执行构建命令，排除 docs 目录
 RUN pnpm run build --filter=\!./docs
 
